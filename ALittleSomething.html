@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something for You ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #fff0f5;
+    color: #8e5269;
+    text-align: center;
+}
+
+header {
+    padding: 45px 15px 25px;
+}
+
+h1 {
+    color: #c46d91;
+    font-size: 32px;
+}
+
+h2 {
+    color: #c46d91;
+}
+
+p {
+    line-height: 1.7;
+}
+
+section {
+    width: 90%;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border: 2px solid #f6c7d8;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #e8b8c955;
+}
+
+button {
+    background: #e99bb8;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 22px;
+    margin: 7px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ce7899;
+    transform: scale(1.04);
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #e9b5c9;
+    border-radius: 12px;
+    width: 85%;
+    margin: 10px;
+    font-family: Georgia, serif;
+}
+
+.envelope {
+    font-size: 75px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+.envelope:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.letter {
+    background: #fff5f8;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    border: 1px dashed #df9db7;
+}
+
+.message {
+    min-height: 35px;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+footer {
+    padding: 25px;
+    color: #b77a91;
+    font-size: 13px;
+}
+
+.heart {
+    color: #e58baa;
+    font-size: 20px;
+}
+
+.choice {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+}
+
+#finalMessage {
+    font-size: 19px;
+    color: #c46d91;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="heart">♡ ♡ ♡</div>
+    <h1>Hey, You!</h1>
+    <p>I made a little something for you.</p>
+    <p>Nothing too special... or maybe it is?</p>
+    <button onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
+        Explore ♡
+    </button>
+</header>
+
+<!-- WELCOME SECTION -->
+<section id="welcome">
+    <h2>A Little Something</h2>
+    <p>
+        Before you explore, I just want you to know
+        that I hope this little website makes you smile.
+    </p>
+    <p>Ready for a few surprises?</p>
+    <button onclick="document.getElementById('letterSection').scrollIntoView({behavior:'smooth'})">
+        Let's go!
+    </button>
+</section>
+
+<!-- LETTER SECTION -->
+<section id="letterSection">
+    <h2>You've Got a Letter!</h2>
+    <p>There's something waiting for you.</p>
+
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <p>Click the envelope to open it.</p>
+
+    <div id="letter" class="letter hidden">
+        <h3>Dear Nicolo,</h3>
+        <p>
+            I don't really know how to start this,
+            but I just wanted to make something
+            that could brighten your day.
+        </p>
+        <p>
+            Happy 2 Months Nicoloooo:)
+            You're someone I find interesting,
+            never forget that i love you so much
+            and just be yourself. I hope all your 
+            prayers and wishes come true. You are 
+            loved by everyone else especially me. Im
+            so grateful that we're still together even 
+            though we can't communicate properly, didn't
+            see each other for a long time, or sometimes
+            overthink. I was about to stop this thing
+            when your father messaged me so i sent a 
+            text. You assumed that i will end things,
+            but i promised to myself that we are not 
+            seperating no matter what happens. I love
+            you and i miss you, I will spend my time
+            continuing to be more happy with you.
+        </p>
+        <p>Keep smiling, okay?</p>
+        <p>From someone who Loves you ♡</p>
+    </div>
+</section>
+
+<!-- QUIZ SECTION -->
+<section id="quizSection">
+    <h2>Just a Little Quiz!</h2>
+    <p>Let's see what you would choose.</p>
+
+    <h3>1. What's your ideal free time?</h3>
+    <button class="choice" onclick="answer('Nice! Sounds relaxing.')">
+        Sleeping 😴
+    </button>
+    <button class="choice" onclick="answer('Sounds like a fun day!')">
+        Going outside 🌤️
+    </button>
+    <button class="choice" onclick="answer('A peaceful choice!')">
+        Playing games 🎮
+    </button>
+
+    <h3>2. Choose one!</h3>
+    <button class="choice" onclick="answer('Chocolate is always a good choice!')">
+        Chocolate 🍫
+    </button>
+    <button class="choice" onclick="answer('Sweet choice!')">
+        Ice cream 🍦
+    </button>
+    <button class="choice" onclick="answer('A classic favorite!')">
+        Fries 🍟
+    </button>
+
+    <div id="quizMessage" class="message"></div>
+</section>
+
+<!-- COMPLIMENT SECTION -->
+<section>
+    <h2>A Little Reminder</h2>
+    <p>Click the button for a random reminder.</p>
+
+    <button onclick="randomMessage()">
+        Give me a reminder ♡
+    </button>
+
+    <div id="randomText" class="message"></div>
+</section>
+
+<!-- FINAL SECTION -->
+<section>
+    <h2>Before You Leave...</h2>
+
+    <p>
+        There's one more thing I want to tell you.
+    </p>
+
+    <button onclick="showFinal()">
+        One Last Surprise ♡
+    </button>
+
+    <div id="finalMessage" class="hidden">
+        <p>
+            I hope you had fun exploring this little website.
+        </p>
+        <p>
+            And maybe, just maybe...
+            someone thinks you're pretty special. ♡
+        </p>
+        <p>Have a wonderful day!</p>
+    </div>
+</section>
+
+<footer>
+    Made with a little effort and a lot of pink. ♡
+    <br>
+    Have a lovely day!
+</footer>
+
+<script>
+
+// OPEN LETTER
+function openLetter() {
+    document.getElementById("letter").classList.toggle("hidden");
+}
+
+// QUIZ ANSWERS
+function answer(message) {
+    document.getElementById("quizMessage").innerText = message;
+}
+
+// RANDOM MESSAGES
+function randomMessage() {
+
+    const messages = [
+        "You deserve good things.",
+        "Don't forget to take care of yourself.",
+        "Your smile always brightens my  day.",
+        "Keep doing your best!",
+        "I hope something good happens to you today.",
+        "You are appreciated more than you know.",
+    ];
+
+    const randomIndex = Math.floor(Math.random() * messages.length);
+
+    document.getElementById("randomText").innerText =
+        messages[randomIndex];
+}
+
+// FINAL SURPRISE
+function showFinal() {
+    document.getElementById("finalMessage").classList.toggle("hidden");
+}
+
+</script>
+
+</body>
+</html>
